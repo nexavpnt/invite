@@ -456,6 +456,21 @@
     .cover-mono{width:74px;height:74px}.cover-mono span{font-size:2.5rem}
     .cover-eyebrow{margin-top:20px}.cover-divider{margin-top:18px}#openBtn{margin-top:24px}
   }
+
+  /* ---------- gentle premium sway for the front card ---------- */
+  #cover{perspective:1200px}
+  .cover-frame{
+    transform-origin:50% 42%;
+    animation:coverIn 1.1s cubic-bezier(.22,1,.36,1) both, coverSway 9s ease-in-out 1.25s infinite alternate;
+    will-change:transform;
+  }
+  @keyframes coverSway{
+    0%{transform:translateY(0) rotateX(.8deg) rotateY(-1.2deg)}
+    50%{transform:translateY(-5px) rotateX(-.4deg) rotateY(.3deg)}
+    100%{transform:translateY(0) rotateX(.8deg) rotateY(1.2deg)}
+  }
+  #cover.open .cover-frame{animation:none}
+  @media (prefers-reduced-motion: reduce){.cover-frame{animation:coverIn 1.1s ease both}}
 </style>
 </head>
 <body class="locked">
