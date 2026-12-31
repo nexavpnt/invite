@@ -489,23 +489,24 @@
   }
   .cover-hanger .clip::after{content:""; position:absolute; left:50%; top:50%; width:9px; height:9px; transform:translate(-50%,-50%) rotate(45deg); background:#7a1f35}
 
-  /* ---------- opening swing: fast at first, settling slow ---------- */
+
+  /* ---------- hanging pendulum physics (reference-style swing) ---------- */
   .cover-frame{
-    animation:coverIn 1s cubic-bezier(.22,1,.36,1) both,
-              coverDecay 7s cubic-bezier(.25,.6,.35,1) .15s both,
-              coverSway 6.5s cubic-bezier(.45,.05,.55,.95) 7.15s infinite alternate;
+    transform-origin:50% -210px;
+    animation:coverIn 1s cubic-bezier(.22,1,.36,1) both;
+    cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;
   }
-  @keyframes coverDecay{
-    0%{transform:rotate(7deg)}
-    16%{transform:rotate(-5.6deg)}
-    34%{transform:rotate(4.1deg)}
-    52%{transform:rotate(-2.9deg)}
-    70%{transform:rotate(2.2deg)}
-    86%{transform:rotate(-2.2deg)}
-    100%{transform:rotate(-2.2deg)}
-  }
+  .cover-frame:active{cursor:grabbing}
   #cover.open .cover-frame{animation:none}
-  @media (prefers-reduced-motion: reduce){.cover-frame{animation:coverIn 1s ease both}}
+
+  /* ---------- smart compact card ---------- */
+  .cover-frame{width:min(340px,78vw); min-height:min(64vh,540px); padding:40px 22px 34px; margin-top:56px}
+  .cover-mono{width:76px;height:76px}
+  .cover-mono span{font-size:2.6rem}
+  .cover-eyebrow{margin-top:22px}
+  .cover-title{font-size:clamp(2.9rem,13vw,4.3rem)}
+  .cover-divider{margin-top:20px}
+  #openBtn{margin-top:26px; padding:13px 30px}
 </style>
 </head>
 <body class="locked">
@@ -1177,6 +1178,55 @@
   }
 })();
 
+
+  /* ---------- hanging card pendulum: big swing settling slow, drag to push ---------- */
+  (function(){
+    var frame=document.querySelector(".cover-frame");
+    var cover=document.getElementById("cover");
+    if(!frame||!cover||reduced) return;
+    var angle=-16*Math.PI/180, vel=0, last=null, dragging=false, dragAngle=0, dragVel=0, lastDragT=0;
+    var L=1.0, G=8.2; /* period about 2.2s like a hanging badge */
+    function pivot(){
+      var r=frame.getBoundingClientRect();
+      return {x:r.left+r.width/2, y:r.top-210};
+    }
+    function render(){
+      var deg=angle*180/Math.PI;
+      var scale=1-Math.min(.13,Math.abs(deg)*.0055);
+      frame.style.transform="rotate("+deg.toFixed(3)+"deg) scale("+scale.toFixed(4)+")";
+    }
+    function step(t){
+      if(cover.classList.contains("open")){ frame.style.transform=""; return; }
+      if(last===null) last=t;
+      var dt=Math.min(.033,(t-last)/1000); last=t;
+      if(!dragging){
+        var acc=-(G/L)*Math.sin(angle)-0.16*vel;
+        /* gentle keep-alive sway once settled, so it never looks dead */
+        if(Math.abs(angle)<0.045&&Math.abs(vel)<0.08) acc+=0.055*Math.sin(t/2100);
+        vel+=acc*dt; angle+=vel*dt;
+      }
+      render();
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    frame.addEventListener("pointerdown",function(e){
+      if(e.target.closest("button")) return;
+      dragging=true; dragVel=0; lastDragT=performance.now();
+      var p=pivot(); dragAngle=Math.atan2(e.clientX-p.x,e.clientY-p.y);
+      frame.setPointerCapture(e.pointerId);
+    });
+    frame.addEventListener("pointermove",function(e){
+      if(!dragging) return;
+      var p=pivot();
+      var a=Math.atan2(e.clientX-p.x,e.clientY-p.y);
+      a=Math.max(-.55,Math.min(.55,a));
+      var now=performance.now(), dt=Math.max(1,now-lastDragT)/1000;
+      dragVel=(a-angle)/dt; angle=a; lastDragT=now; render();
+    });
+    function release(){ if(dragging){ dragging=false; vel=Math.max(-2.4,Math.min(2.4,dragVel)); } }
+    frame.addEventListener("pointerup",release);
+    frame.addEventListener("pointercancel",release);
+  })();
 </script>
 </body>
 </html>
