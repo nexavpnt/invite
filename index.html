@@ -1214,6 +1214,7 @@
 
   /* ---------- hanging card pendulum: big swing settling slow, drag to push ---------- */
   (function(){
+    var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var frame=document.querySelector(".cover-frame");
     var cover=document.getElementById("cover");
     if(!frame||!cover||reduced) return;
