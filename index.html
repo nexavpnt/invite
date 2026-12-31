@@ -493,7 +493,7 @@
   /* ---------- hanging pendulum physics (reference-style swing) ---------- */
   .cover-frame{
     transform-origin:50% -210px;
-    animation:coverIn 1s cubic-bezier(.22,1,.36,1) both;
+    animation:coverIn 1s cubic-bezier(.22,1,.36,1) backwards;
     cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none;
   }
   .cover-frame:active{cursor:grabbing}
@@ -507,6 +507,39 @@
   .cover-title{font-size:clamp(2.9rem,13vw,4.3rem)}
   .cover-divider{margin-top:20px}
   #openBtn{margin-top:26px; padding:13px 30px}
+
+  /* ---------- realistic ribbon and clasp ---------- */
+  .cover-hanger .strap{
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 1px, transparent 1px 3px),
+      linear-gradient(90deg,#4a101f 0%,#6d1d30 18%,#8a2c42 38%,#a03a52 50%,#8a2c42 62%,#6d1d30 82%,#4a101f 100%);
+    border-left:1px solid rgba(201,168,76,.55); border-right:1px solid rgba(201,168,76,.55);
+    box-shadow:inset 3px 0 6px rgba(0,0,0,.35), inset -3px 0 6px rgba(0,0,0,.35), 0 12px 24px rgba(76,18,32,.25);
+  }
+  .cover-hanger .strap::before,.cover-hanger .strap::after{
+    content:""; position:absolute; top:0; bottom:0; width:0;
+    border-left:2px dashed rgba(232,201,124,.85);
+  }
+  .cover-hanger .strap::before{left:4px}
+  .cover-hanger .strap::after{left:auto; right:4px; background:none}
+  .cover-hanger .clip{
+    width:38px;height:38px;border:none;
+    background:
+      radial-gradient(circle at 32% 28%, #fff8e2 0%, #eed9a0 28%, #c9a84c 55%, #8f6d27 82%, #6e521c 100%);
+    box-shadow:0 10px 20px rgba(76,18,32,.35), inset 0 2px 3px rgba(255,255,255,.8), inset 0 -3px 5px rgba(90,64,18,.65);
+  }
+  .cover-hanger .clip::before{
+    content:""; position:absolute; inset:7px; border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, #fdf6e3, #e9dcc0 70%, #cbb98d);
+    box-shadow:inset 0 2px 5px rgba(90,64,18,.55);
+  }
+  .cover-hanger .clip::after{
+    content:""; position:absolute; left:50%; top:-13px; width:12px; height:20px;
+    transform:translateX(-50%); border-radius:4px;
+    background:linear-gradient(90deg,#8f6d27,#e8c97c 45%,#fff3cf 55%,#b28a3e);
+    box-shadow:0 3px 7px rgba(76,18,32,.35), inset 0 -2px 3px rgba(90,64,18,.6);
+  }
 </style>
 </head>
 <body class="locked">
