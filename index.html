@@ -420,6 +420,42 @@
     100%{transform:translate3d(-1vw,106vh,0) rotate(430deg); opacity:0}
   }
   @media (prefers-reduced-motion: reduce){#petals{display:none}}
+
+  /* ---------- modern luxury cover ---------- */
+  #cover .door{background:radial-gradient(720px 520px at 50% 18%, rgba(230,211,163,.38), transparent 65%),linear-gradient(180deg,#fffdf7,var(--ivory) 55%,var(--ivory-2))}
+  .cover-frame{
+    width:min(430px,92vw); min-height:min(80vh,660px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:54px 30px 46px; border:1px solid rgba(178,138,62,.75); outline:none;
+    border-radius:50% 50% 16px 16px / 17% 17% 16px 16px;
+    background:radial-gradient(420px 300px at 50% 8%, rgba(230,211,163,.42), transparent 68%),linear-gradient(180deg,rgba(255,253,247,.94),rgba(250,243,227,.92));
+    box-shadow:0 30px 70px rgba(76,18,32,.16), inset 0 0 0 7px rgba(255,253,247,.65), inset 0 0 0 8px rgba(178,138,62,.38);
+  }
+  .cover-mono{
+    width:92px; height:92px; border-radius:50%; display:grid; place-items:center; position:relative;
+    border:1px solid rgba(178,138,62,.85);
+    box-shadow:inset 0 0 0 5px rgba(255,253,247,.8), inset 0 0 0 6px rgba(178,138,62,.45), 0 12px 28px rgba(178,138,62,.18);
+    background:radial-gradient(circle at 35% 28%, #fffdf7, #f3e5c3 72%);
+  }
+  .cover-mono::after{content:""; position:absolute; left:50%; bottom:-7px; width:7px; height:7px; transform:translateX(-50%) rotate(45deg); background:var(--gold)}
+  .cover-mono span{font-family:var(--script); font-size:3.1rem; line-height:1; color:var(--maroon); transform:translateY(2px)}
+  .cover-eyebrow{font-family:var(--caps); letter-spacing:.42em; text-indent:.42em; text-transform:uppercase; font-size:.72rem; color:var(--gold); margin:30px 0 0}
+  .cover-title{font-size:clamp(3.4rem,15vw,5.2rem); margin:6px 0 0; font-weight:400}
+  .cover-word{display:flex; align-items:center; gap:16px; font-family:var(--caps); letter-spacing:.58em; text-indent:.58em; text-transform:uppercase; font-size:clamp(.95rem,4.2vw,1.15rem); color:#8a6a2a; margin:8px 0 0}
+  .cover-word span{display:block; width:42px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+  .cover-word span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+  .cover-divider{display:flex; align-items:center; gap:10px; margin:28px 0 4px}
+  .cover-divider::before,.cover-divider::after{content:""; width:56px; height:1px; background:rgba(178,138,62,.55)}
+  .cover-divider i{width:7px; height:7px; transform:rotate(45deg); background:var(--gold); display:block}
+  .cover-sub{display:none}
+  .cover-date{font-family:var(--caps); font-style:normal; letter-spacing:.24em; text-indent:.24em; text-transform:uppercase; font-size:.86rem; color:var(--maroon); margin:14px 0 0}
+  .cover-place{font-style:italic; font-size:1.08rem; color:var(--muted); margin:6px 0 0}
+  #openBtn{margin-top:34px; padding:15px 38px; letter-spacing:.28em; text-indent:.28em; font-size:.78rem}
+  @media (max-height:700px){
+    .cover-frame{min-height:0; padding:38px 24px 34px}
+    .cover-mono{width:74px;height:74px}.cover-mono span{font-size:2.5rem}
+    .cover-eyebrow{margin-top:20px}.cover-divider{margin-top:18px}#openBtn{margin-top:24px}
+  }
 </style>
 </head>
 <body class="locked">
@@ -492,29 +528,13 @@
 <div id="cover" role="dialog" aria-label="Wedding invitation cover">
   <div class="door left"></div><div class="door right"></div>
   <div class="cover-frame">
-    <svg class="corner tl" aria-hidden="true"><use href="#vine"/></svg>
-    <svg class="corner tr" aria-hidden="true"><use href="#vine"/></svg>
-    <svg class="corner bl" aria-hidden="true"><use href="#vine"/></svg>
-    <svg class="corner br" aria-hidden="true"><use href="#vine"/></svg>
-
-    <svg class="cover-arch" viewBox="0 0 300 250" aria-hidden="true">
-      <g fill="none" stroke="#b28a3e" stroke-width="1.6">
-        <path d="M55 246 V128 C55 74 96 44 150 18 C204 44 245 74 245 128 V246"/>
-        <path d="M70 246 V130 C70 84 105 56 150 34 C195 56 230 84 230 130 V246" opacity=".65"/>
-        <path d="M40 246 H260"/>
-        <path d="M55 150 H44 M245 150 H256 M55 196 H44 M245 196 H256"/>
-      </g>
-      <g fill="#c9a84c"><circle cx="150" cy="14" r="3.4"/><path d="M150 2 l3 7 -3 5 -3 -5Z"/></g>
-      <g transform="translate(78,88)" color="#8a6a2a"><use href="#peacock" width="146" height="108"/></g>
-      <g color="#b28a3e">
-        <use href="#lantern" x="66" y="86" width="24" height="60"/>
-        <use href="#lantern" x="210" y="86" width="24" height="60"/>
-      </g>
-    </svg>
-
-    <h1 class="cover-title">Haroon Wedding</h1>
-    <p class="cover-sub">The Wedding Invitation</p>
-    <p class="cover-date">14 &ndash; 16 January 2027 &middot; Sambrial</p>
+    <div class="cover-mono" aria-hidden="true"><span>H</span></div>
+    <p class="cover-eyebrow">The Wedding Of</p>
+    <h1 class="cover-title">Haroon</h1>
+    <p class="cover-word"><span></span>Wedding<span></span></p>
+    <div class="cover-divider" aria-hidden="true"><i></i></div>
+    <p class="cover-date">14 &ndash; 16 January 2027</p>
+    <p class="cover-place">Sambrial</p>
     <button id="openBtn" class="btn btn-solid" type="button">Open Invitation</button>
   </div>
 </div>
