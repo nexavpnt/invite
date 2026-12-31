@@ -488,6 +488,24 @@
     box-shadow:0 8px 18px rgba(76,18,32,.28), inset 0 0 0 3px rgba(255,253,247,.55);
   }
   .cover-hanger .clip::after{content:""; position:absolute; left:50%; top:50%; width:9px; height:9px; transform:translate(-50%,-50%) rotate(45deg); background:#7a1f35}
+
+  /* ---------- opening swing: fast at first, settling slow ---------- */
+  .cover-frame{
+    animation:coverIn 1s cubic-bezier(.22,1,.36,1) both,
+              coverDecay 7s cubic-bezier(.25,.6,.35,1) .15s both,
+              coverSway 6.5s cubic-bezier(.45,.05,.55,.95) 7.15s infinite alternate;
+  }
+  @keyframes coverDecay{
+    0%{transform:rotate(7deg)}
+    16%{transform:rotate(-5.6deg)}
+    34%{transform:rotate(4.1deg)}
+    52%{transform:rotate(-2.9deg)}
+    70%{transform:rotate(2.2deg)}
+    86%{transform:rotate(-2.2deg)}
+    100%{transform:rotate(-2.2deg)}
+  }
+  #cover.open .cover-frame{animation:none}
+  @media (prefers-reduced-motion: reduce){.cover-frame{animation:coverIn 1s ease both}}
 </style>
 </head>
 <body class="locked">
