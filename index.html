@@ -400,6 +400,26 @@
     .cover-frame::after{display:none}
     .divider .rule{transform:scaleX(1)}
   }
+
+  /* ---------- falling petals ---------- */
+  #petals{position:fixed; inset:0; z-index:65; pointer-events:none; overflow:hidden}
+  .petal{position:absolute; top:-4vh; left:var(--x); width:var(--s); height:calc(var(--s)*1.35);
+    border-radius:85% 6% 85% 6%; opacity:0; will-change:transform,opacity;
+    background:radial-gradient(circle at 32% 30%, rgba(255,244,230,.95), rgba(214,138,150,.82) 55%, rgba(150,52,74,.78));
+    box-shadow:inset 0 0 4px rgba(122,31,53,.25);
+    animation:petal-fall var(--d) linear var(--delay) infinite}
+  .petal:nth-child(3n){background:radial-gradient(circle at 32% 30%, rgba(255,250,235,.95), rgba(226,192,120,.85) 55%, rgba(178,138,62,.8))}
+  .petal:nth-child(4n){background:radial-gradient(circle at 32% 30%, rgba(255,240,238,.95), rgba(196,92,110,.82) 55%, rgba(122,31,53,.78))}
+  body:not(.locked) .petal:nth-child(n+9){animation:none; opacity:0}
+  @keyframes petal-fall{
+    0%{transform:translate3d(0,-4vh,0) rotate(0deg); opacity:0}
+    8%{opacity:.75}
+    25%{transform:translate3d(2.2vw,26vh,0) rotate(105deg)}
+    50%{transform:translate3d(-1.6vw,52vh,0) rotate(215deg)}
+    75%{transform:translate3d(2vw,78vh,0) rotate(320deg); opacity:.65}
+    100%{transform:translate3d(-1vw,106vh,0) rotate(430deg); opacity:0}
+  }
+  @media (prefers-reduced-motion: reduce){#petals{display:none}}
 </style>
 </head>
 <body class="locked">
@@ -466,6 +486,7 @@
 </svg>
 
 <canvas id="dust" aria-hidden="true"></canvas>
+<div id="petals" aria-hidden="true"></div>
 
 <!-- ================= COVER ================= -->
 <div id="cover" role="dialog" aria-label="Wedding invitation cover">
@@ -1084,6 +1105,20 @@
     });
   }
 })();
+
+  /* ---------- falling petals: fuller on the cover, gentler inside ---------- */
+  (function(){
+    if(reduced) return;
+    var box=document.getElementById("petals"); if(!box) return;
+    for(var i=0;i<16;i++){
+      var petal=document.createElement("span"); petal.className="petal";
+      petal.style.setProperty("--x",(2+Math.random()*94)+"vw");
+      petal.style.setProperty("--s",(8+Math.random()*8)+"px");
+      petal.style.setProperty("--d",(10+Math.random()*7)+"s");
+      petal.style.setProperty("--delay",(-Math.random()*16)+"s");
+      box.appendChild(petal);
+    }
+  })();
 </script>
 </body>
 </html>
